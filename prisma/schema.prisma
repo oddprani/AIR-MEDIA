@@ -1,0 +1,45 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Article {
+  id                String   @id @default(cuid())
+  title             String
+  slug              String   @unique
+  location          String
+  lat               Float?
+  lng               Float?
+  category          String
+  imageUrl          String?
+  sourceUrl         String
+  publishedAt       DateTime
+  leftOpinion       String?
+  rightOpinion      String?
+  centristOpinion   String?
+  aiSummary         String?
+  rawContent        String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([category])
+  @@index([location])
+  @@index([publishedAt])
+}
+
+model NewsSource {
+  id        String   @id @default(cuid())
+  name      String
+  url       String
+  type      String   // "rss", "api", "scraper"
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+} 
